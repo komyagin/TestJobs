@@ -4,6 +4,7 @@ import com.epam.tc.hw7.entities.MetalsColorsFormData;
 import com.epam.tc.hw7.entities.ResultData;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -12,7 +13,6 @@ import java.util.TreeSet;
 import java.util.stream.IntStream;
 import org.json.JSONArray;
 import org.json.JSONObject;
-import org.jsoup.UncheckedIOException;
 import org.testng.annotations.DataProvider;
 
 public class TestData {
