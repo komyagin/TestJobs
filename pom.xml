@@ -27,7 +27,7 @@
 
         <jdi-light.version>1.4.4</jdi-light.version>
         <lombok.version>1.18.48</lombok.version>
-        <json.version>20250517</json.version>
+        <json.version>20260814</json.version>
     </properties>
 
     <dependencies>
