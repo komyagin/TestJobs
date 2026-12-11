@@ -21,13 +21,13 @@
         <maven-surefire-plugin.version>3.5.6</maven-surefire-plugin.version>
 
         <allure.version>2.29.1</allure.version>
-        <selenium.version>4.10.0</selenium.version>
+        <selenium.version>4.54.0</selenium.version>
         <aspectj.version>1.9.27</aspectj.version>
         <assertj-core.version>3.27.7</assertj-core.version>
         <testng.version>7.12.0</testng.version>
         <cucumber.version>8.1.0</cucumber.version>
 
-        <jdi-light.version>1.4.4</jdi-light.version>
+        <jdi-light.version>1.6.3</jdi-light.version>
         <lombok.version>1.18.48</lombok.version>
         <json.version>20260814</json.version>
     </properties>
@@ -49,15 +49,6 @@
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
             <version>${selenium.version}</version>
-        </dependency>
-        <!-- JDI Light 1.4.4 (hw4, hw7) instantiates org.openqa.selenium.opera.OperaOptions
-             when its settings initialize. The artifact that carried it was dropped after
-             Selenium 4.4.0; adding only this jar keeps JDI working on modern Selenium.
-             OperaDriver itself is never loaded. -->
-        <dependency>
-            <groupId>org.seleniumhq.selenium</groupId>
-            <artifactId>selenium-opera-driver</artifactId>
-            <version>4.4.0</version>
         </dependency>
         <dependency>
             <groupId>io.qameta.allure</groupId>
