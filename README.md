@@ -90,6 +90,16 @@ locally to see them early. The ruleset is the shared
 - Java 17, TestNG 7, Selenium 4, Cucumber 7, JDI Light 1.4, Allure 2.
 - Surefire is pinned to 3.5.x on purpose: 3.6 dropped `suiteXmlFiles`, and the
   whole per-homework suite selection is built on it.
+- Checkstyle is pinned to the 12.x line: 13.0.0 and newer are compiled for
+  Java 21, so they fail to load on the JDK this course builds with.
+- Allure stays on 2.x: the report is published by
+  [simple-elf/allure-report-action](https://github.com/simple-elf/allure-report-action),
+  which still ships the Allure 2 commandline, so Allure 3 results would have no
+  generator on the other side.
+- Selenium comes with one odd dependency, `selenium-opera-driver` 4.4.0: JDI
+  Light 1.4.4 (hw4, hw7) instantiates `OperaOptions` while it initializes, and
+  the artifact that carried it was removed from Selenium after 4.4.0. The jar is
+  there for that one class; no Opera driver is ever started.
 - Allure results land in `target/allure-results`; the on-demand workflow
   publishes them to the `gh-pages` branch, keeping history across runs.
 

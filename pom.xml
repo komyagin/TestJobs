@@ -12,7 +12,9 @@
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <checkstyle.version>14.5.0</checkstyle.version>
+        <!-- newest line that still runs on Java 17: checkstyle 13+ is compiled for
+             Java 21 and blows up on the JDK this course builds with -->
+        <checkstyle.version>12.3.1</checkstyle.version>
         <maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
         <!-- 3.6+ removed suiteXmlFiles; the whole grading flow is built on
              one TestNG suite XML per maven profile, so stay on 3.5.x -->
