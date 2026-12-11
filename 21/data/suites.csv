@@ -1,7 +1,0 @@
-"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
-"","2","setUp","Hw7 Test Suite","2026-12-11","broken","2026-12-11","com.epam.tc.hw7.MetalsAndColorsFormTest","User can submit Metals & Colors from","com.epam.tc.hw7.MetalsAndColorsFormTest","setUp"
-"","0","userCanSubmitForm","Hw7 Test Suite","2026-12-11","skipped","2026-12-11","com.epam.tc.hw7.MetalsAndColorsFormTest","User can submit Metals & Colors from","com.epam.tc.hw7.MetalsAndColorsFormTest","userCanSubmitForm"
-"","0","userCanSubmitForm","Hw7 Test Suite","2026-12-11","skipped","2026-12-11","com.epam.tc.hw7.MetalsAndColorsFormTest","User can submit Metals & Colors from","com.epam.tc.hw7.MetalsAndColorsFormTest","userCanSubmitForm"
-"","1","userCanSubmitForm","Hw7 Test Suite","2026-12-11","skipped","2026-12-11","com.epam.tc.hw7.MetalsAndColorsFormTest","User can submit Metals & Colors from","com.epam.tc.hw7.MetalsAndColorsFormTest","userCanSubmitForm"
-"","1","userCanSubmitForm","Hw7 Test Suite","2026-12-11","skipped","2026-12-11","com.epam.tc.hw7.MetalsAndColorsFormTest","User can submit Metals & Colors from","com.epam.tc.hw7.MetalsAndColorsFormTest","userCanSubmitForm"
-"","0","userCanSubmitForm","Hw7 Test Suite","2026-12-11","skipped","2026-12-11","com.epam.tc.hw7.MetalsAndColorsFormTest","User can submit Metals & Colors from","com.epam.tc.hw7.MetalsAndColorsFormTest","userCanSubmitForm"
