@@ -1,0 +1,3 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","2963","exercise1Test","All Exercises Test Suite","2026-12-11","passed","2026-12-11","com.epam.tc.hw3.tests.ex1.Exercise1Test","All Exercises Test","com.epam.tc.hw3.tests.ex1.Exercise1Test","exercise1Test"
+"","1910","exercise2Test","All Exercises Test Suite","2026-12-11","passed","2026-12-11","com.epam.tc.hw3.tests.ex2.Exercise2Test","All Exercises Test","com.epam.tc.hw3.tests.ex2.Exercise2Test","exercise2Test"
