@@ -65,4 +65,6 @@ jobs:
       - name: Post the link to the report
         if: always()
         run: |
-          echo "Allure report: <https://komyagin.github.io/TestJobs/${{ github.run_number }}>" >> "$GITHUB_STEP_SUMMARY"
+          # The action keeps only the newest report on gh-pages and points
+          # index.html at it, so this link always shows the latest check.
+          echo "Allure report (latest run): <https://komyagin.github.io/TestJobs/>" >> "$GITHUB_STEP_SUMMARY"

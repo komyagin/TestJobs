@@ -109,7 +109,10 @@ locally to see them early. The ruleset is the shared
   the artifact that carried it was removed from Selenium after 4.4.0. The jar is
   there for that one class; no Opera driver is ever started.
 - Allure results land in `target/allure-results`; the on-demand workflow
-  publishes them to the `gh-pages` branch, keeping history across runs.
+  publishes them to the `gh-pages` branch. Only the newest report is kept at
+  [komyagin.github.io/TestJobs](https://komyagin.github.io/TestJobs) (the index
+  redirects to it), with the trend of previous runs inside the report — a link
+  to a specific run number stops working once a newer check has published.
 
 ## License
 
