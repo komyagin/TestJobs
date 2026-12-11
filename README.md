@@ -87,7 +87,7 @@ locally to see them early. The ruleset is the shared
 
 ## Tech notes
 
-- Java 17, TestNG 7, Selenium 4, Cucumber 7, JDI Light 1.4, Allure 2.
+- Java 17, TestNG 7, Selenium 4, Cucumber 8, JDI Light 1.4, Allure 2.
 - Surefire is pinned to 3.5.x on purpose: 3.6 dropped `suiteXmlFiles`, and the
   whole per-homework suite selection is built on it.
 - Checkstyle is pinned to the 12.x line: 13.0.0 and newer are compiled for
