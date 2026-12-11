@@ -2,7 +2,6 @@ package com.epam.tc.hw4.tests;
 
 import com.epam.tc.hw4.listeners.ScreenShotListener;
 import com.epam.tc.hw4.pages.home.HomePage;
-import io.github.bonigarcia.wdm.WebDriverManager;
 import io.qameta.allure.Step;
 import java.time.Duration;
 import org.assertj.core.api.SoftAssertions;
@@ -28,7 +27,6 @@ public abstract class AbstractExerciseTest {
 
     @BeforeMethod
     public void setUp(ITestContext context) {
-        WebDriverManager.chromedriver().setup();
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--no-sandbox");
         options.addArguments("--disable-dev-shm-usage");

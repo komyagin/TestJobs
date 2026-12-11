@@ -9,27 +9,25 @@
     <version>1.0-SNAPSHOT</version>
 
     <properties>
-        <maven.compiler.source>11</maven.compiler.source>
-        <maven.compiler.target>11</maven.compiler.target>
+        <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <checkstyle.version>9.2.1</checkstyle.version>
-        <maven-checkstyle-plugin.version>3.1.2</maven-checkstyle-plugin.version>
-        <maven-install-plugin.version>3.0.0-M1</maven-install-plugin.version>
-        <maven-surefire-plugin.version>3.0.0-M5</maven-surefire-plugin.version>
+        <maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
+        <!-- 3.6+ removed suiteXmlFiles; the whole grading flow is built on
+             one TestNG suite XML per maven profile, so stay on 3.5.x -->
+        <maven-surefire-plugin.version>3.5.6</maven-surefire-plugin.version>
 
-        <allure.version>2.16.1</allure.version>
-        <selenium.version>4.0.0</selenium.version>
-        <webdrivermanager.version>5.0.3</webdrivermanager.version>
-        <aspectj.version>1.9.6</aspectj.version>
-        <assertj-core.version>3.21.0</assertj-core.version>
-        <testng.version>7.4.0</testng.version>
-        <cucumber-java.version>7.0.0</cucumber-java.version>
-        <cucumber-testng.version>7.0.0</cucumber-testng.version>
+        <allure.version>2.29.1</allure.version>
+        <selenium.version>4.10.0</selenium.version>
+        <aspectj.version>1.9.24</aspectj.version>
+        <assertj-core.version>3.27.7</assertj-core.version>
+        <testng.version>7.11.0</testng.version>
+        <cucumber.version>7.22.1</cucumber.version>
 
         <jdi-light.version>1.4.4</jdi-light.version>
-        <lombok.version>1.18.22</lombok.version>
-        <json.version>20210307</json.version>
+        <lombok.version>1.18.38</lombok.version>
+        <json.version>20250517</json.version>
     </properties>
 
     <dependencies>
@@ -46,14 +44,18 @@
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>io.github.bonigarcia</groupId>
-            <artifactId>webdrivermanager</artifactId>
-            <version>${webdrivermanager.version}</version>
-        </dependency>
-        <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
             <version>${selenium.version}</version>
+        </dependency>
+        <!-- JDI Light 1.4.4 (hw4, hw7) instantiates org.openqa.selenium.opera.OperaOptions
+             when its settings initialize. The artifact that carried it was dropped after
+             Selenium 4.4.0; adding only this jar keeps JDI working on modern Selenium.
+             OperaDriver itself is never loaded. -->
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-opera-driver</artifactId>
+            <version>4.4.0</version>
         </dependency>
         <dependency>
             <groupId>io.qameta.allure</groupId>
@@ -63,12 +65,12 @@
         <dependency>
             <groupId>io.cucumber</groupId>
             <artifactId>cucumber-java</artifactId>
-            <version>${cucumber-java.version}</version>
+            <version>${cucumber.version}</version>
         </dependency>
         <dependency>
             <groupId>io.cucumber</groupId>
             <artifactId>cucumber-testng</artifactId>
-            <version>${cucumber-testng.version}</version>
+            <version>${cucumber.version}</version>
         </dependency>
         <dependency>
             <groupId>com.epam.jdi</groupId>
@@ -105,7 +107,7 @@
                         <!--  pay attention to use exact url for checkstyle plugin ruleset  -->
                         https://raw.githubusercontent.com/DmitryKhodakovsky/epam-training-center-code-checkers-configurations/main/checkstyle/checkstyle.xml
                     </configLocation>
-                    <encoding>${project.build.sourceEncoding}</encoding>
+                    <inputEncoding>${project.build.sourceEncoding}</inputEncoding>
                     <includeTestSourceDirectory>true</includeTestSourceDirectory>
                     <consoleOutput>true</consoleOutput>
                     <failsOnError>true</failsOnError>
@@ -141,56 +143,10 @@
                     </dependency>
                 </dependencies>
             </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-install-plugin</artifactId>
-                <version>${maven-install-plugin.version}</version>
-                <executions>
-                    <execution>
-                        <id>install-external-non-maven-jar-MWS-Client-into-local-maven-repo</id>
-                        <phase>initialize</phase>
-                        <configuration>
-                            <groupId>calculator</groupId>
-                            <artifactId>calculator</artifactId>
-                            <version>1.0</version>
-                            <file>${project.basedir}/src/main/resources/com/epam/tc/hw1/libs/calculator-1.0.jar</file>
-                            <packaging>jar</packaging>
-                            <generatePom>true</generatePom>
-                        </configuration>
-                        <goals>
-                            <goal>install-file</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
         </plugins>
     </build>
 
     <profiles>
-        <profile>
-            <id>hw1-all-calculator-test-suite</id>
-            <properties>
-                <suite.xml.name>
-                    ${project.basedir}/src/test/resources/com/epam/tc/hw1/suites/AllCalculatorTestSuite.XML
-                </suite.xml.name>
-            </properties>
-        </profile>
-        <profile>
-            <id>hw1-add-sub-calculator-test-suite</id>
-            <properties>
-                <suite.xml.name>
-                    ${project.basedir}/src/test/resources/com/epam/tc/hw1/suites/AddSubCalculatorTestSuite.XML
-                </suite.xml.name>
-            </properties>
-        </profile>
-        <profile>
-            <id>hw1-mul-div-calculator-test-suite</id>
-            <properties>
-                <suite.xml.name>
-                    ${project.basedir}/src/test/resources/com/epam/tc/hw1/suites/MulDivCalculatorTestSuite.XML
-                </suite.xml.name>
-            </properties>
-        </profile>
         <profile>
             <id>hw2-all-exercises-test-suite</id>
             <properties>
@@ -272,11 +228,12 @@
             <plugin>
                 <groupId>io.qameta.allure</groupId>
                 <artifactId>allure-maven</artifactId>
-                <version>2.10.0</version>
+                <version>2.32.0</version>
                 <configuration>
                     <reportVersion>${allure.version}</reportVersion>
                 </configuration>
             </plugin>
         </plugins>
     </reporting>
+
 </project>

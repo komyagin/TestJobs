@@ -1,6 +1,5 @@
 package com.epam.tc.hw2;
 
-import io.github.bonigarcia.wdm.WebDriverManager;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
@@ -25,7 +24,6 @@ public class AbstractExerciseTest {
 
     @BeforeClass
     public void beforeClass() {
-        WebDriverManager.chromedriver().setup();
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--no-sandbox");
         options.addArguments("--disable-dev-shm-usage");
