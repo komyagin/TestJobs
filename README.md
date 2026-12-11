@@ -66,6 +66,11 @@ Available profiles:
 Without a `-P` flag the default suite runs, which is what CI runs on every pull
 request.
 
+One suite is red on purpose. `hw4-all-exercises-test-suite` includes
+`Exercise1FailedTest`, which calls `softAssertions.fail("Manually failed")` so
+that the Allure report shows what a failing test looks like. When a student's
+hw4 comes back failed, check that this is the only failure before digging.
+
 ### Homework 6 and Selenium Grid
 
 hw6 drives the browser through a Selenium Grid instead of a local driver. The
