@@ -1,4 +1,0 @@
-"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
-"","1419","Runs Cucumber Scenarios","All Exercises Test Suite","2026-12-11","passed","2026-12-11","com.epam.tc.hw5.cucumber.RunAcceptanceTest","All Exercises Test","com.epam.tc.hw5.cucumber.RunAcceptanceTest","runScenario"
-"","1966","Runs Cucumber Scenarios","All Exercises Test Suite","2026-12-11","passed","2026-12-11","com.epam.tc.hw5.cucumber.RunAcceptanceTest","All Exercises Test","com.epam.tc.hw5.cucumber.RunAcceptanceTest","runScenario"
-"","13181","Runs Cucumber Scenarios","All Exercises Test Suite","2026-12-11","passed","2026-12-11","com.epam.tc.hw5.cucumber.RunAcceptanceTest","All Exercises Test","com.epam.tc.hw5.cucumber.RunAcceptanceTest","runScenario"
