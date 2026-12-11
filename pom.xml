@@ -27,7 +27,7 @@
         <testng.version>7.12.0</testng.version>
         <cucumber.version>8.1.0</cucumber.version>
 
-        <jdi-light.version>1.4.4</jdi-light.version>
+        <jdi-light.version>1.6.3</jdi-light.version>
         <lombok.version>1.18.48</lombok.version>
         <json.version>20260814</json.version>
     </properties>
