@@ -1,0 +1,4 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","2725","exercise1SuccessfulTest","All Exercises Test Suite","2026-12-11","passed","2026-12-11","com.epam.tc.hw4.tests.ex1.Exercise1SuccessfulTest","All Exercises Test","com.epam.tc.hw4.tests.ex1.Exercise1SuccessfulTest","exercise1SuccessfulTest"
+"","1631","exercise2Test","All Exercises Test Suite","2026-12-11","passed","2026-12-11","com.epam.tc.hw4.tests.ex2.Exercise2Test","All Exercises Test","com.epam.tc.hw4.tests.ex2.Exercise2Test","exercise2Test"
+"","815","exercise1FailedTest","All Exercises Test Suite","2026-12-11","failed","2026-12-11","com.epam.tc.hw4.tests.ex1.Exercise1FailedTest","All Exercises Test","com.epam.tc.hw4.tests.ex1.Exercise1FailedTest","exercise1FailedTest"
