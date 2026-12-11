@@ -35,7 +35,15 @@ jobs:
           fi
 
       - name: Run tests with profile
-        run: mvn clean install -P"$PROFILE"
+        run: |
+          # JDI Light (hw7) does not use Selenium's driver resolution: it reads the
+          # webdriver.chrome.driver JVM property and, when it is missing, tries to
+          # fetch a driver of its own and fails with "Can't get WebDriver: chrome".
+          # Point it at the driver the runner already ships with.
+          DRIVER="$(command -v chromedriver || true)"
+          DRIVER_ARG=""
+          if [ -n "$DRIVER" ]; then DRIVER_ARG="-Dwebdriver.chrome.driver=$DRIVER"; fi
+          mvn clean install -P"$PROFILE" ${DRIVER_ARG}
 
       - name: Publish Allure report
         uses: simple-elf/allure-report-action@v1.15

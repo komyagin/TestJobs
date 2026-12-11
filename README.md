@@ -39,7 +39,10 @@ Chrome, so no local application is needed.
 
 Requirements: JDK 17+, Chrome. The WebDriver binary is resolved automatically
 by [Selenium Manager](https://www.selenium.dev/documentation/selenium_manager/)
-(shipped with Selenium 4.6+).
+(shipped with Selenium 4.6+) — with one exception: hw7 runs on JDI Light, which
+reads `webdriver.chrome.driver` itself, so give it the path explicitly:
+`mvn clean install -Phw7-test-suite -Dwebdriver.chrome.driver=<path>`. The CI
+workflow does that automatically from the runner image.
 
 ```bash
 mvn clean install -Phw3-all-exercises-test-suite
